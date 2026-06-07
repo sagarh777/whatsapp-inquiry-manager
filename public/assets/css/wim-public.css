@@ -1,0 +1,253 @@
+/**
+ * WhatsApp Inquiry Manager — Public Form Styles
+ * Responsive, theme-agnostic design. Uses CSS custom properties
+ * so themes can override brand colours without hacking the plugin.
+ *
+ * @package WhatsAppInquiryManager
+ */
+
+/* =========================================================================
+   CSS CUSTOM PROPERTIES (theme-overridable)
+   ========================================================================= */
+
+:root {
+	--wim-primary:       #25D366; /* WhatsApp green */
+	--wim-primary-dark:  #1da851;
+	--wim-primary-light: #f0faf4;
+	--wim-error:         #e74c3c;
+	--wim-error-bg:      #fdf0ef;
+	--wim-success-bg:    #f0faf4;
+	--wim-border:        #ddd;
+	--wim-radius:        8px;
+	--wim-font:          inherit;
+	--wim-text:          #1d2327;
+	--wim-label:         #3c434a;
+	--wim-placeholder:   #9ca3af;
+	--wim-input-bg:      #fff;
+	--wim-focus-ring:    0 0 0 3px rgba(37, 211, 102, .25);
+}
+
+/* =========================================================================
+   FORM WRAPPER
+   ========================================================================= */
+
+.wim-form-wrap {
+	font-family: var( --wim-font );
+	color: var( --wim-text );
+	max-width: 540px;
+	width: 100%;
+	margin: 0 auto;
+}
+
+/* =========================================================================
+   ALERTS
+   ========================================================================= */
+
+.wim-alert {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 14px 18px;
+	border-radius: var( --wim-radius );
+	margin-bottom: 20px;
+	font-size: 15px;
+	line-height: 1.5;
+}
+
+.wim-alert-success {
+	background: var( --wim-success-bg );
+	border: 1px solid #b7e1c7;
+	color: #1a6636;
+}
+
+.wim-alert-error {
+	background: var( --wim-error-bg );
+	border: 1px solid #f5c6c2;
+	color: #922b21;
+}
+
+.wim-alert-icon {
+	font-size: 18px;
+	flex-shrink: 0;
+	margin-top: 1px;
+}
+
+/* WhatsApp CTA button injected by JS inside .wim-alert-success */
+.wim-wa-cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 12px;
+	padding: 10px 18px;
+	background: var( --wim-primary );
+	color: #fff !important;
+	text-decoration: none !important;
+	border-radius: var( --wim-radius );
+	font-weight: 600;
+	font-size: 14px;
+	transition: background .15s ease;
+}
+
+.wim-wa-cta:hover {
+	background: var( --wim-primary-dark );
+}
+
+/* =========================================================================
+   FORM
+   ========================================================================= */
+
+.wim-form {
+	background: #fff;
+	border: 1px solid var( --wim-border );
+	border-radius: var( --wim-radius );
+	padding: 28px 32px;
+	box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+
+.wim-field-group {
+	margin-bottom: 20px;
+}
+
+/* =========================================================================
+   LABELS
+   ========================================================================= */
+
+.wim-label {
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	color: var( --wim-label );
+	margin-bottom: 6px;
+}
+
+.wim-required {
+	color: var( --wim-error );
+	margin-left: 2px;
+}
+
+.wim-optional {
+	font-weight: 400;
+	color: var( --wim-placeholder );
+	font-size: 12px;
+	margin-left: 4px;
+}
+
+/* =========================================================================
+   INPUTS
+   ========================================================================= */
+
+.wim-input {
+	width: 100%;
+	padding: 10px 14px;
+	font-size: 15px;
+	font-family: var( --wim-font );
+	color: var( --wim-text );
+	background: var( --wim-input-bg );
+	border: 1.5px solid var( --wim-border );
+	border-radius: 6px;
+	outline: none;
+	transition: border-color .15s ease, box-shadow .15s ease;
+	box-sizing: border-box;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.wim-input::placeholder {
+	color: var( --wim-placeholder );
+}
+
+.wim-input:focus {
+	border-color: var( --wim-primary );
+	box-shadow: var( --wim-focus-ring );
+}
+
+.wim-input.wim-input-error {
+	border-color: var( --wim-error );
+	box-shadow: 0 0 0 3px rgba(231, 76, 60, .15);
+}
+
+.wim-textarea {
+	resize: vertical;
+	min-height: 110px;
+}
+
+/* Character counter */
+.wim-char-count {
+	display: block;
+	text-align: right;
+	font-size: 12px;
+	color: var( --wim-placeholder );
+	margin-top: 4px;
+}
+
+/* =========================================================================
+   FIELD-LEVEL ERRORS
+   ========================================================================= */
+
+.wim-field-error {
+	display: block;
+	font-size: 13px;
+	color: var( --wim-error );
+	margin-top: 5px;
+	min-height: 18px;
+}
+
+/* =========================================================================
+   SUBMIT BUTTON
+   ========================================================================= */
+
+.wim-submit-group {
+	margin-bottom: 0;
+}
+
+.wim-submit-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	justify-content: center;
+	padding: 13px 24px;
+	background: var( --wim-primary );
+	color: #fff;
+	font-size: 16px;
+	font-weight: 700;
+	font-family: var( --wim-font );
+	border: none;
+	border-radius: var( --wim-radius );
+	cursor: pointer;
+	transition: background .15s ease, transform .1s ease;
+	letter-spacing: .3px;
+}
+
+.wim-submit-btn:hover {
+	background: var( --wim-primary-dark );
+}
+
+.wim-submit-btn:active {
+	transform: scale(.98);
+}
+
+.wim-submit-btn:disabled {
+	opacity: .65;
+	cursor: not-allowed;
+	transform: none;
+}
+
+.wim-btn-icon {
+	font-size: 18px;
+}
+
+/* =========================================================================
+   RESPONSIVE
+   ========================================================================= */
+
+@media ( max-width: 480px ) {
+	.wim-form {
+		padding: 20px 16px;
+	}
+
+	.wim-submit-btn {
+		font-size: 15px;
+		padding: 12px 20px;
+	}
+}
